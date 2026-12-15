@@ -168,11 +168,21 @@ html.anim .reveal.in{opacity:1;transform:none}
 .step p{font-size:.9rem}
 @media(min-width:860px){.steps{grid-template-columns:repeat(4,1fr);gap:1.6rem}}
 /* SERVICE AREA */
-.area-base{display:flex;align-items:center;gap:.55rem;color:var(--head);font:700 .85rem var(--mont);letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.3rem}
-.area-base svg{width:20px;height:20px;stroke:var(--ice);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.chips{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
-.chip{background:var(--card);border:1px solid var(--line);color:var(--silver);font:700 .76rem var(--mont);letter-spacing:.14em;text-transform:uppercase;padding:.52rem .5rem;border-radius:999px;text-align:center}
-@media(min-width:860px){.chips{grid-template-columns:repeat(4,1fr)}}
+.bmap{max-width:560px;margin:0 auto}
+.bmap svg{width:100%;height:auto;display:block}
+.bmap .county{fill:rgba(127,178,255,.05);stroke:var(--ice);stroke-width:1.6;stroke-linejoin:round}
+.bmap .topo{fill:none;stroke:var(--ice);stroke-width:1;opacity:.1}
+.bmap .dot{fill:var(--ice)}
+.bmap .halo{fill:var(--ice);opacity:.14}
+.bmap text{font-family:var(--mont);font-weight:700;font-size:10px;letter-spacing:.07em;fill:var(--silver)}
+.bmap text.base{fill:#fff;font-size:11px}
+.bmap .pin path{fill:var(--ice)}
+.bmap .pin-ring{fill:none;stroke:var(--ice);stroke-width:1.5;opacity:0}
+.bmap.on .pin-ring{animation:pinPulse 2.4s ease-out infinite}
+@keyframes pinPulse{0%{opacity:.55;r:5}70%{opacity:0;r:19}100%{opacity:0;r:19}}
+.bmap .city{transition:opacity .45s ease var(--d,0s),transform .45s ease var(--d,0s)}
+html.anim .bmap:not(.on) .city{opacity:0;transform:translateY(5px)}
+@media(prefers-reduced-motion:reduce){.bmap .city{transition:none}.bmap .pin-ring{animation:none}}
 .area-close{margin-top:1.3rem;font-size:1.02rem;color:var(--silver)}
 .area-close a{color:var(--ice);text-decoration:none;border-bottom:1px solid var(--ice);padding-bottom:1px;font-weight:600}
 /* FINAL CTA */
@@ -385,39 +395,7 @@ footer .pol p{margin-top:.35rem}
   </div>
 </section>
 
-<!-- 9. FAQ -->
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow" data-i18n="faqEyebrow">FAQ</p>
-      <h2 data-i18n="faqH">Questions, answered.</h2>
-    </div>
-    <div class="faq reveal">
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q1">Do you need water or power?</span><span class="chev" aria-hidden="true">+</span></button>
-        <div class="faq-a"><p data-i18n="a1">No. Daniel brings everything. A driveway or parking spot is enough.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q2">How long does a detail take?</span><span class="chev" aria-hidden="true">+</span></button>
-        <div class="faq-a"><p data-i18n="a2">Daniel confirms the time when you book on DM.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q3">What if it rains?</span><span class="chev" aria-hidden="true">+</span></button>
-        <div class="faq-a"><p data-i18n="a3">Daniel reschedules with you on DM. No stress.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q4">What areas do you cover?</span><span class="chev" aria-hidden="true">+</span></button>
-        <div class="faq-a"><p data-i18n="a4">All of Broward County, based in Miramar. Full list below.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q5">How do I pay?</span><span class="chev" aria-hidden="true">+</span></button>
-        <div class="faq-a"><p data-i18n="a5">Payment options confirmed when you book on DM.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 10. SERVICE AREA -->
+<!-- 9. SERVICE AREA -->
 <section class="alt" id="area">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -425,15 +403,40 @@ footer .pol p{margin-top:.35rem}
       <h2 data-i18n="areaH">Service Area</h2>
       <p data-i18n="areaP">Serving all of Broward County.</p>
     </div>
-    <p class="area-base reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7.2-5.6-7.2-11.1a7.2 7.2 0 1 1 14.4 0C19.2 15.9 12 21.5 12 21.5z"/><circle cx="12" cy="10" r="2.7"/></svg><span data-i18n="areaBase">Based in Miramar</span></p>
-    <div class="chips reveal">
-      <span class="chip">Miramar</span><span class="chip">Pembroke Pines</span><span class="chip">Davie</span><span class="chip">Weston</span><span class="chip">Cooper City</span><span class="chip">Plantation</span><span class="chip">Sunrise</span><span class="chip">Hollywood</span><span class="chip">Hallandale Beach</span><span class="chip">Fort Lauderdale</span><span class="chip">Coral Springs</span><span class="chip">Parkland</span><span class="chip">Coconut Creek</span><span class="chip">Pompano Beach</span><span class="chip">Deerfield Beach</span><span class="chip">Dania Beach</span>
+    <div class="bmap reveal" id="bmap" role="img" aria-label="Map of Broward County showing the cities Ascend serves, based in Miramar">
+      <svg viewBox="0 0 400 310" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="countyClip"><path d="M62 42 L150 34 L250 30 L322 30 C334 34 340 60 343 95 C347 140 348 175 343 210 C340 232 338 246 336 254 L200 260 L64 258 C60 200 58 120 62 42 Z"/></clipPath>
+        </defs>
+        <g clip-path="url(#countyClip)">
+          <path class="topo" d="M200 62 C252 62 292 104 292 152 C292 200 250 240 200 240 C150 240 108 200 108 152 C108 104 148 62 200 62 Z"/>
+          <path class="topo" d="M198 92 C236 92 264 122 264 154 C264 186 234 214 198 214 C162 214 134 186 134 154 C134 122 160 92 198 92 Z"/>
+          <path class="topo" d="M196 120 C220 120 238 136 238 155 C238 174 218 188 196 188 C174 188 156 174 156 155 C156 136 172 120 196 120 Z"/>
+        </g>
+        <path class="county" d="M62 42 L150 34 L250 30 L322 30 C334 34 340 60 343 95 C347 140 348 175 343 210 C340 232 338 246 336 254 L200 260 L64 258 C60 200 58 120 62 42 Z"/>
+        <g class="city" style="--d:0s"><circle class="halo" cx="205" cy="58" r="7"/><circle class="dot" cx="205" cy="58" r="3.5"/><text x="197" y="61" text-anchor="end">PARKLAND</text></g>
+        <g class="city" style="--d:.05s"><circle class="halo" cx="326" cy="50" r="7"/><circle class="dot" cx="326" cy="50" r="3.5"/><text x="318" y="47" text-anchor="end"><tspan x="318">DEERFIELD</tspan><tspan x="318" dy="11">BEACH</tspan></text></g>
+        <g class="city" style="--d:.1s"><circle class="halo" cx="180" cy="88" r="7"/><circle class="dot" cx="180" cy="88" r="3.5"/><text x="172" y="91" text-anchor="end">CORAL SPRINGS</text></g>
+        <g class="city" style="--d:.15s"><circle class="halo" cx="262" cy="84" r="7"/><circle class="dot" cx="262" cy="84" r="3.5"/><text x="270" y="81"><tspan x="270">COCONUT</tspan><tspan x="270" dy="11">CREEK</tspan></text></g>
+        <g class="city" style="--d:.2s"><circle class="halo" cx="308" cy="108" r="7"/><circle class="dot" cx="308" cy="108" r="3.5"/><text x="300" y="105" text-anchor="end"><tspan x="300">POMPANO</tspan><tspan x="300" dy="11">BEACH</tspan></text></g>
+        <g class="city" style="--d:.25s"><circle class="halo" cx="102" cy="140" r="7"/><circle class="dot" cx="102" cy="140" r="3.5"/><text x="102" y="158" text-anchor="middle">WESTON</text></g>
+        <g class="city" style="--d:.3s"><circle class="halo" cx="206" cy="141" r="7"/><circle class="dot" cx="206" cy="141" r="3.5"/><text x="198" y="144" text-anchor="end">SUNRISE</text></g>
+        <g class="city" style="--d:.35s"><circle class="halo" cx="223" cy="158" r="7"/><circle class="dot" cx="223" cy="158" r="3.5"/><text x="215" y="161" text-anchor="end">PLANTATION</text></g>
+        <g class="city" style="--d:.4s"><circle class="halo" cx="293" cy="161" r="7"/><circle class="dot" cx="293" cy="161" r="3.5"/><text x="301" y="158"><tspan x="301">FORT</tspan><tspan x="301" dy="11">LAUDERDALE</tspan></text></g>
+        <g class="city" style="--d:.45s"><circle class="halo" cx="223" cy="190" r="7"/><circle class="dot" cx="223" cy="190" r="3.5"/><text x="231" y="193">DAVIE</text></g>
+        <g class="city" style="--d:.5s"><circle class="halo" cx="197" cy="208" r="7"/><circle class="dot" cx="197" cy="208" r="3.5"/><text x="189" y="211" text-anchor="end">COOPER CITY</text></g>
+        <g class="city" style="--d:.55s"><circle class="halo" cx="289" cy="203" r="7"/><circle class="dot" cx="289" cy="203" r="3.5"/><text x="281" y="206" text-anchor="end">DANIA BEACH</text></g>
+        <g class="city" style="--d:.6s"><circle class="halo" cx="177" cy="228" r="7"/><circle class="dot" cx="177" cy="228" r="3.5"/><text x="169" y="228" text-anchor="end"><tspan x="169">PEMBROKE</tspan><tspan x="169" dy="11">PINES</tspan></text></g>
+        <g class="city" style="--d:.65s"><circle class="halo" cx="284" cy="219" r="7"/><circle class="dot" cx="284" cy="219" r="3.5"/><text x="292" y="222">HOLLYWOOD</text></g>
+        <g class="city" style="--d:.7s"><circle class="pin-ring" cx="214" cy="244" r="5"/><g class="pin" transform="translate(199.6 218.2) scale(1.2)"><path d="M12 21.5s-7.2-5.6-7.2-11.1a7.2 7.2 0 1 1 14.4 0C19.2 15.9 12 21.5 12 21.5z"/><circle cx="12" cy="10" r="2.7" fill="#0A0A0B"/></g><text class="base" x="229" y="247">MIRAMAR</text></g>
+        <g class="city" style="--d:.75s"><circle class="halo" cx="298" cy="243" r="7"/><circle class="dot" cx="298" cy="243" r="3.5"/><text x="306" y="237"><tspan x="306">HALLANDALE</tspan><tspan x="306" dy="11">BEACH</tspan></text></g>
+      </svg>
     </div>
     <p class="area-close reveal" data-i18n="areaClose">Don&rsquo;t see your city? <a href="https://ig.me/m/ascend.auto.detailing" target="_blank" rel="noopener">DM us</a>.</p>
   </div>
 </section>
 
-<!-- 11. PACKAGES -->
+<!-- 10. PACKAGES -->
 <section id="services">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -484,6 +487,38 @@ footer .pol p{margin-top:.35rem}
         <div class="price dm" data-i18n="dmPrice">DM for price</div>
         <a class="btn line" href="https://ig.me/m/ascend.auto.detailing" target="_blank" rel="noopener" data-i18n="ctaBook">Book via DM</a>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- 11. FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-i18n="faqEyebrow">FAQ</p>
+      <h2 data-i18n="faqH">Questions, answered.</h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q1">Do you need water or power?</span><span class="chev" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="a1">No. Daniel brings everything. A driveway or parking spot is enough.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q2">How long does a detail take?</span><span class="chev" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="a2">Daniel confirms the time when you book on DM.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q3">What if it rains?</span><span class="chev" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="a3">Daniel reschedules with you on DM. No stress.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q4">What areas do you cover?</span><span class="chev" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="a4">All of Broward County, based in Miramar. Full map below.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q5">How do I pay?</span><span class="chev" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="a5">Payment options confirmed when you book on DM.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -545,6 +580,17 @@ document.documentElement.classList.add('anim');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.12});
 $$('.reveal').forEach(function(el){io.observe(el)});
 setTimeout(function(){$$('.reveal').forEach(function(el){el.classList.add('in')})},2200);
+
+/* service-area map: staggered city fade-in, one shot */
+var bmapEl=$('#bmap');
+if(bmapEl){
+  if(REDUCE){bmapEl.classList.add('on')}
+  else{
+    var ioMap=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){bmapEl.classList.add('on');ioMap.disconnect()}})},{threshold:0.25});
+    ioMap.observe(bmapEl);
+    setTimeout(function(){bmapEl.classList.add('on')},3000);
+  }
+}
 
 /* trust bar marquee (rebuilt per language) */
 var trustItems={
@@ -712,9 +758,9 @@ faqEyebrow:'Preguntas',faqH:'Preguntas frecuentes.',
 q1:'¿Necesitas agua o electricidad?',a1:'No. Daniel trae todo. Una entrada o un estacionamiento es suficiente.',
 q2:'¿Cuánto dura un detallado?',a2:'Daniel confirma el tiempo cuando reservas por DM.',
 q3:'¿Qué pasa si llueve?',a3:'Daniel lo reprograma contigo por DM. Sin estrés.',
-q4:'¿Qué áreas cubres?',a4:'Todo el condado de Broward, con base en Miramar. Lista completa abajo.',
+q4:'¿Qué áreas cubres?',a4:'Todo el condado de Broward, con base en Miramar. Mapa completo abajo.',
 q5:'¿Cómo pago?',a5:'Opciones de pago confirmadas al reservar por DM.',
-areaBase:'Con base en Miramar'
+mapLabel:'Mapa del condado de Broward con las ciudades que atiende Ascend, con base en Miramar'
 };
 var EN={};
 $$('[data-i18n]').forEach(function(el){EN[el.dataset.i18n]=el.innerHTML});
@@ -723,6 +769,7 @@ function setLang(l){
   document.documentElement.lang=l;
   var dict=l==='es'?ES:EN;
   $$('[data-i18n]').forEach(function(el){var k=el.dataset.i18n;if(dict[k]!==undefined)el.innerHTML=dict[k]});
+  var bm=$('#bmap');if(bm)bm.setAttribute('aria-label',l==='es'?ES.mapLabel:'Map of Broward County showing the cities Ascend serves, based in Miramar');
   $('#btn-en').classList.toggle('on',l==='en');
   $('#btn-es').classList.toggle('on',l==='es');
   renderTrust();
