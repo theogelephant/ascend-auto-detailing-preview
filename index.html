@@ -92,16 +92,24 @@ html.anim .reveal.in{opacity:1;transform:none}
 .phrases .over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 24px}
 .phrases .ph{position:absolute;left:24px;right:24px;font-family:var(--serif);font-size:clamp(1.7rem,6vw,2.9rem);line-height:1.15;opacity:0;transition:opacity .8s ease}
 .phrases .ph.on{opacity:1}
-/* PROCESS PANELS */
-.panels{padding:0}
-.panel{position:relative;min-height:78vh;display:flex;align-items:flex-end;overflow:hidden}
-.panel img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.18),transparent 40%,rgba(10,10,11,.34))}
-.panel-card{position:relative;z-index:2;background:var(--paper);color:#141519;border-radius:12px;padding:1rem 1.2rem;margin:0 20px 26px;max-width:340px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.panel-card .n{font:600 .68rem var(--sans);letter-spacing:.26em;color:#8a6d1f;text-transform:uppercase}
-.panel-card h3{font-family:var(--serif);font-weight:400;font-size:1.35rem;margin:.3rem 0 .3rem}
-.panel-card p{font-size:.9rem;color:#3c3f45}
-@media(min-width:860px){.panel-card{margin-left:calc((100vw - 1120px)/2 + 20px)}}
+/* PROCESS SHOWCASE */
+.process-sec{padding:3.4rem 0 3rem}
+.process-sec .sec-head{margin-bottom:1.6rem}
+.sc-stage{position:relative;height:min(72vh,540px);border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000}
+.sc-stage .sc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.sc-stage .sc-img.on{opacity:1}
+.sc-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.34),transparent 30%,transparent 52%,rgba(10,10,11,.45));pointer-events:none}
+.sc-prog{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:6px;z-index:4}
+.sc-seg{flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.32);overflow:hidden}
+.sc-seg i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px}
+.sc-card{position:absolute;z-index:3;left:14px;bottom:14px;background:var(--paper);color:#141519;border-radius:12px;padding:.95rem 1.15rem;max-width:320px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.sc-card .n{font:600 .66rem var(--sans);letter-spacing:.26em;color:#8a6d1f;text-transform:uppercase}
+.sc-card h3{font-family:var(--serif);font-weight:400;font-size:1.3rem;margin:.28rem 0 .25rem}
+.sc-card p{font-size:.88rem;color:#3c3f45}
+.sc-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
+.sc-chip{background:#141519;border:1px solid var(--line);color:var(--muted);font:600 .83rem var(--sans);padding:.6rem 1.05rem;border-radius:999px;cursor:pointer;transition:all .25s}
+.sc-chip.on{background:var(--gold);color:#0A0A0B;border-color:var(--gold)}
+@media(min-width:860px){.sc-stage{height:540px}.sc-card{left:22px;bottom:22px}}
 /* PACKAGES */
 .svc-grid{display:grid;gap:1.1rem}
 .svc{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--panel),#101013);border:1px solid var(--line);border-radius:18px;padding:1.7rem;transform-style:preserve-3d;will-change:transform}
@@ -113,14 +121,15 @@ html.anim .reveal.in{opacity:1;transform:none}
 .svc .price-note{font-family:var(--serif);font-size:1.35rem;margin-top:1.35rem;color:var(--gold)}
 .svc .pick{display:inline-block;margin-top:1rem;color:var(--paper);font:600 .88rem var(--sans);text-decoration:none;border:0;border-bottom:1px solid var(--gold);padding:0 0 2px;cursor:pointer;background:none}
 @media(min-width:860px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
-/* DIRTIEST FEATURE */
-.feature-sec{background:var(--ink2);border-block:1px solid var(--line)}
-.feature-grid{display:grid;gap:1.8rem;align-items:center}
-.feature-grid img{border-radius:16px;width:100%;height:100%;max-height:540px;object-fit:cover;border:1px solid var(--line)}
-.feature-grid h2{margin:.7rem 0 .8rem}
-.feature-grid p{color:var(--muted);max-width:46ch}
-.feature-grid .btn{margin-top:1.4rem}
-@media(min-width:860px){.feature-grid{grid-template-columns:.85fr 1.15fr}}
+/* TIGHT SECTIONS */
+.tight-sec{padding:3rem 0}
+/* PACKAGE EXPANDERS */
+.svc .inc-btn{display:flex;align-items:center;gap:.5rem;margin-top:1.05rem;background:none;border:0;color:var(--gold);font:600 .85rem var(--sans);cursor:pointer;padding:0}
+.svc .inc-btn i{font-style:normal;font-size:1.15rem;line-height:1}
+.svc .inc{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.svc .inc ul{list-style:none;padding:.75rem 0 .15rem}
+.svc .inc li{color:var(--muted);font-size:.9rem;padding:.26rem 0 .26rem 1.05rem;position:relative}
+.svc .inc li::before{content:"";position:absolute;left:0;top:.74em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
 /* SERVE TABS */
 .serve-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
 .serve-tab{background:#141519;border:1px solid var(--line);color:var(--muted);font:600 .85rem var(--sans);padding:.65rem 1.15rem;border-radius:999px;cursor:pointer;transition:all .25s}
@@ -135,13 +144,24 @@ html.anim .reveal.in{opacity:1;transform:none}
 .film-track{display:flex;gap:.7rem;overflow-x:auto;padding:.4rem 20px 1rem;scroll-snap-type:x mandatory;cursor:grab;scrollbar-width:none}
 .film-track::-webkit-scrollbar{display:none}
 .film-track.dragging{cursor:grabbing;scroll-snap-type:none}
-.film-track figure{flex:0 0 74%;scroll-snap-align:center;border-radius:14px;overflow:hidden;position:relative}
+.film-track figure{flex:0 0 74%;scroll-snap-align:center;border-radius:14px;overflow:hidden;position:relative;cursor:pointer}
 .film-track img{width:100%;height:300px;object-fit:cover;pointer-events:none;display:block}
 .film-track figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem .95rem .8rem;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78));font:600 .72rem var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#fff}
 @media(min-width:860px){.film-track figure{flex-basis:38%}.film-track img{height:360px}.film-track{padding-left:calc((100vw - 1120px)/2 + 20px)}}
 .film-prog{height:3px;background:var(--line);border-radius:99px;margin:0 20px}
 .film-prog i{display:block;height:100%;width:12%;background:var(--gold);border-radius:99px}
 @media(min-width:860px){.film-prog{margin-left:calc((100vw - 1120px)/2 + 20px);margin-right:calc((100vw - 1120px)/2 + 20px)}}
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:400;background:rgba(5,5,6,.95);display:flex;align-items:center;justify-content:center}
+.lb[hidden]{display:none}
+.lb-fig{max-width:min(92vw,860px);text-align:center;padding:0 8px}
+.lb-fig img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:12px;margin:0 auto}
+.lb-fig figcaption{margin-top:1rem;color:var(--silver);font:600 .78rem var(--sans);letter-spacing:.18em;text-transform:uppercase;display:flex;flex-direction:column;gap:.75rem;align-items:center}
+.lb-fig figcaption a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold);letter-spacing:.04em;text-transform:none;font-size:.92rem;padding-bottom:2px}
+.lb-x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.35rem;cursor:pointer;line-height:1;z-index:2}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);border:1px solid var(--line);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.5rem;cursor:pointer;line-height:1;z-index:2}
+.lb-nav.prev{left:10px}
+.lb-nav.next{right:10px}
 /* SPLIT-FLAP PRICE */
 #estVal{display:inline-flex;gap:1px}
 #estVal .d{display:inline-block;animation:flap .35s ease}
@@ -156,8 +176,8 @@ html.anim .reveal.in{opacity:1;transform:none}
 .fact{border-top:1px solid var(--line);padding:.9rem 0}
 .fact .k{font:600 .68rem var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
 .fact .v{font-family:var(--serif);font-size:1.25rem;margin-top:.25rem}
-.mapbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:300px}
-.mapbox iframe{width:100%;height:100%;min-height:300px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+.mapbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:250px}
+.mapbox iframe{width:100%;height:100%;min-height:250px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
 @media(min-width:860px){.loc-grid{grid-template-columns:1fr 1.2fr}}
 /* CONFIGURATOR */
 .flow-sec{position:relative;overflow:hidden;background:var(--ink2);border-top:1px solid var(--line)}
@@ -188,9 +208,9 @@ footer a{color:var(--silver)}
 footer .pol p{margin-top:.35rem}
 @media(min-width:860px){footer .cols{grid-template-columns:2fr 1fr 1fr}}
 .stickybar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:120;display:flex;gap:.6rem;justify-content:center;pointer-events:none}
-.stickybar .blob{pointer-events:auto;display:flex;gap:.6rem;background:rgba(20,21,25,.92);backdrop-filter:blur(8px);border:1px solid #3a3d44;padding:.55rem;border-radius:60% 40% 55% 45%/55% 55% 45% 45%;animation:morph 9s ease-in-out infinite;transition:transform .35s ease}
+.stickybar .blob{pointer-events:auto;display:flex;gap:.6rem;background:rgba(20,21,25,.92);backdrop-filter:blur(8px);border:1px solid #3a3d44;padding:.42rem;border-radius:60% 40% 55% 45%/55% 55% 45% 45%;animation:morph 9s ease-in-out infinite;transition:transform .35s ease}
 @keyframes morph{0%,100%{border-radius:60% 40% 55% 45%/55% 55% 45% 45%}50%{border-radius:45% 55% 40% 60%/50% 45% 55% 50%}}
-.stickybar a{flex:1;text-align:center;font:600 .92rem var(--sans);padding:.8rem 1.4rem;border-radius:999px;text-decoration:none;white-space:nowrap}
+.stickybar a{flex:1;text-align:center;font:600 .92rem var(--sans);padding:.62rem 1.25rem;border-radius:999px;text-decoration:none;white-space:nowrap}
 .stickybar a.pkg{background:#26282e;color:var(--paper)}
 .stickybar a.book{background:var(--gold);color:#0A0A0B}
 .stickybar.hide .blob{transform:translateY(160%)}
@@ -254,13 +274,36 @@ footer .pol p{margin-top:.35rem}
   </div>
 </div>
 
-<!-- PROCESS PANELS -->
-<div class="panels">
-  <div class="panel"><img class="bg" src="jag1.jpg" alt="A Jaguar F-Type at a customer's home, ready for its detail" loading="lazy"><div class="panel-card reveal"><div class="n" data-i18n="st1n">Step 01 · Mobile</div><h3 data-i18n="st1h">We come to you.</h3><p data-i18n="st1p">Ascend is fully mobile. Your driveway becomes the detail studio.</p></div></div>
-  <div class="panel"><img class="bg" src="mazda.jpg" alt="A red Mazda 3 covered in foam, washed by hand" loading="lazy"><div class="panel-card reveal"><div class="n" data-i18n="st2n">Step 02 · Wash</div><h3 data-i18n="st2h">Foam bath and hand wash.</h3><p data-i18n="st2p">Thick foam loosens the dirt first, then a careful hand wash, panel by panel.</p></div></div>
-  <div class="panel"><img class="bg" src="gle4.jpg" alt="A Mercedes-Benz GLE interior after a full interior reset" loading="lazy"><div class="panel-card reveal"><div class="n" data-i18n="st3n">Step 03 · Interior</div><h3 data-i18n="st3h">Interior reset.</h3><p data-i18n="st3p">Seats, mats, dash and glass, cleaned and vacuumed back to fresh.</p></div></div>
-  <div class="panel"><img class="bg" src="gle1.jpg" alt="A white Mercedes-Benz GLE shining after its full detail" loading="lazy"><div class="panel-card reveal"><div class="n" data-i18n="st4n">Step 04 · Shine</div><h3 data-i18n="st4h">Shine and seal.</h3><p data-i18n="st4p">The finish, checked in the light. Ask about the ceramic sealant for longer protection.</p></div></div>
-</div>
+<!-- PROCESS SHOWCASE -->
+<section class="process-sec" id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-i18n="procEyebrow">The process</p>
+      <h2 data-i18n="procH">Four steps. One visit.</h2>
+    </div>
+    <div class="sc-stage reveal" id="scStage">
+      <img class="sc-img on" src="jag1.jpg" alt="A Jaguar F-Type at a customer's home, ready for its detail">
+      <img class="sc-img" src="mazda.jpg" alt="A red Mazda 3 covered in foam, washed by hand" loading="lazy">
+      <img class="sc-img" src="gle4.jpg" alt="A Mercedes-Benz GLE interior after a full interior reset" loading="lazy">
+      <img class="sc-img" src="gle1.jpg" alt="A white Mercedes-Benz GLE shining after its full detail" loading="lazy">
+      <div class="sc-prog" aria-hidden="true">
+        <span class="sc-seg"><i></i></span><span class="sc-seg"><i></i></span><span class="sc-seg"><i></i></span><span class="sc-seg"><i></i></span>
+      </div>
+      <div class="sc-shade"></div>
+      <div class="sc-card">
+        <div class="n" id="scN">Step 01 · Mobile</div>
+        <h3 id="scH">We come to you.</h3>
+        <p id="scP">Ascend is fully mobile. Your driveway becomes the detail studio.</p>
+      </div>
+    </div>
+    <div class="sc-chips reveal" role="tablist" aria-label="Process steps">
+      <button class="sc-chip on" type="button" data-step="0" data-i18n="chip1">01 · Mobile</button>
+      <button class="sc-chip" type="button" data-step="1" data-i18n="chip2">02 · Wash</button>
+      <button class="sc-chip" type="button" data-step="2" data-i18n="chip3">03 · Interior</button>
+      <button class="sc-chip" type="button" data-step="3" data-i18n="chip4">04 · Shine</button>
+    </div>
+  </div>
+</section>
 
 <!-- PACKAGES -->
 <section id="packages">
@@ -275,6 +318,14 @@ footer .pol p{margin-top:.35rem}
         <div class="tag">01 / Exterior</div>
         <h3 data-i18n="pkg1T">Basic Exterior</h3>
         <p data-i18n="pkg1P">Foam bath, hand wash, wheels, tires and glass. The outside, properly clean.</p>
+        <button class="inc-btn" type="button" aria-expanded="false"><span data-i18n="incLabel">What's included</span><i>+</i></button>
+        <div class="inc"><ul>
+          <li data-i18n="i1a">Foam bath</li>
+          <li data-i18n="i1b">Hand wash, panel by panel</li>
+          <li data-i18n="i1c">Wheels and tires cleaned</li>
+          <li data-i18n="i1d">Exterior glass</li>
+          <li data-i18n="i1e">Tire shine</li>
+        </ul></div>
         <div class="price">$50</div>
         <button class="pick" type="button" data-pick="Basic Exterior" data-i18n="pick">Choose this package</button>
       </article>
@@ -282,6 +333,14 @@ footer .pol p{margin-top:.35rem}
         <div class="tag">02 / Refresh</div>
         <h3 data-i18n="pkg2T">Mini Detail</h3>
         <p data-i18n="pkg2P">A light interior and exterior refresh for cars that are mostly clean already.</p>
+        <button class="inc-btn" type="button" aria-expanded="false"><span data-i18n="incLabel">What's included</span><i>+</i></button>
+        <div class="inc"><ul>
+          <li data-i18n="i2a">Light hand wash</li>
+          <li data-i18n="i2b">Wheels and glass</li>
+          <li data-i18n="i2c">Interior vacuum</li>
+          <li data-i18n="i2d">Dash and console wipe-down</li>
+          <li data-i18n="i2e">Interior glass</li>
+        </ul></div>
         <div class="price-note" data-i18n="pkg2Price">DM for price</div>
         <a class="pick" href="https://ig.me/m/ascend.auto.detailing" target="_blank" rel="noopener" data-i18n="askIg">Ask on Instagram</a>
       </article>
@@ -289,6 +348,14 @@ footer .pol p{margin-top:.35rem}
         <div class="tag">03 / In &amp; Out</div>
         <h3 data-i18n="pkg3T">In &amp; Out</h3>
         <p data-i18n="pkg3P">Inside and out in one visit: a full exterior detail plus a complete interior clean.</p>
+        <button class="inc-btn" type="button" aria-expanded="false"><span data-i18n="incLabel">What's included</span><i>+</i></button>
+        <div class="inc"><ul>
+          <li data-i18n="i3a">Foam bath and hand wash</li>
+          <li data-i18n="i3b">Wheels, tires and glass</li>
+          <li data-i18n="i3c">Full interior vacuum</li>
+          <li data-i18n="i3d">Seats, dash and console cleaned</li>
+          <li data-i18n="i3e">Interior glass</li>
+        </ul></div>
         <div class="price">$80<small data-i18n="from">Starting at</small></div>
         <button class="pick" type="button" data-pick="In &amp; Out" data-i18n="pick">Choose this package</button>
       </article>
@@ -296,6 +363,14 @@ footer .pol p{margin-top:.35rem}
         <div class="tag">04 / Full</div>
         <h3 data-i18n="pkg4T">Full Detail</h3>
         <p data-i18n="pkg4P">The full exterior and interior detail. Everything cleaned, inside and out.</p>
+        <button class="inc-btn" type="button" aria-expanded="false"><span data-i18n="incLabel">What's included</span><i>+</i></button>
+        <div class="inc"><ul>
+          <li data-i18n="i4a">Foam bath and hand wash</li>
+          <li data-i18n="i4b">Wheels, tires and tire shine</li>
+          <li data-i18n="i4c">Full interior vacuum, mats included</li>
+          <li data-i18n="i4d">Seats, dash, console and trim</li>
+          <li data-i18n="i4e">All glass, inside and out</li>
+        </ul></div>
         <div class="price">$90<small data-i18n="from">Starting at</small></div>
         <button class="pick" type="button" data-pick="Full Detail" data-i18n="pick">Choose this package</button>
       </article>
@@ -303,6 +378,14 @@ footer .pol p{margin-top:.35rem}
         <div class="tag">05 / Standard</div>
         <h3 data-i18n="pkg5T">Standard In &amp; Out</h3>
         <p data-i18n="pkg5P">Our standard interior and exterior detail, the complete regular service.</p>
+        <button class="inc-btn" type="button" aria-expanded="false"><span data-i18n="incLabel">What's included</span><i>+</i></button>
+        <div class="inc"><ul>
+          <li data-i18n="i5a">Foam bath and hand wash</li>
+          <li data-i18n="i5b">Wheels, tires and glass</li>
+          <li data-i18n="i5c">Complete interior vacuum</li>
+          <li data-i18n="i5d">Seats, dash and console cleaned</li>
+          <li data-i18n="i5e">Interior glass and trim</li>
+        </ul></div>
         <div class="price">$100</div>
         <button class="pick" type="button" data-pick="Standard In &amp; Out" data-i18n="pick">Choose this package</button>
       </article>
@@ -310,6 +393,14 @@ footer .pol p{margin-top:.35rem}
         <div class="tag">06 / Regular</div>
         <h3 data-i18n="pkg6T">Regular In &amp; Out</h3>
         <p data-i18n="pkg6P">The regular in and out service, top to bottom, inside and out.</p>
+        <button class="inc-btn" type="button" aria-expanded="false"><span data-i18n="incLabel">What's included</span><i>+</i></button>
+        <div class="inc"><ul>
+          <li data-i18n="i6a">Full exterior wash, top to bottom</li>
+          <li data-i18n="i6b">Wheels, tires and tire shine</li>
+          <li data-i18n="i6c">Full interior vacuum</li>
+          <li data-i18n="i6d">Seats, dash, console and trim</li>
+          <li data-i18n="i6e">All glass, inside and out</li>
+        </ul></div>
         <div class="price">$115</div>
         <button class="pick" type="button" data-pick="Regular In &amp; Out" data-i18n="pick">Choose this package</button>
       </article>
@@ -317,21 +408,8 @@ footer .pol p{margin-top:.35rem}
   </div>
 </section>
 
-<!-- DIRTIEST CAR FEATURE -->
-<section class="feature-sec">
-  <div class="wrap feature-grid">
-    <img class="reveal" src="dirtiest.jpg" alt="The floor mat of the dirtiest car Daniel has ever cleaned, before the detail" loading="lazy">
-    <div class="reveal">
-      <p class="eyebrow" data-i18n="dirtEyebrow">The transformation</p>
-      <h2 data-i18n="dirtH">The dirtiest car he has ever cleaned. Brought back.</h2>
-      <p data-i18n="dirtP">The floor mats alone told the story. Daniel cleaned the whole interior back. Watch the full transformation on his Instagram.</p>
-      <a class="btn" href="https://www.instagram.com/p/DS5NEiPEU1i/" target="_blank" rel="noopener" data-i18n="dirtBtn">Watch it on Instagram</a>
-    </div>
-  </div>
-</section>
-
 <!-- WHO WE SERVE -->
-<section>
+<section class="tight-sec">
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow" data-i18n="serveEyebrow">Who we serve</p>
@@ -362,12 +440,12 @@ footer .pol p{margin-top:.35rem}
     </div>
   </div>
   <div class="film-track" id="filmTrack">
-    <figure><img src="z06.jpg" alt="A gray Corvette Z06 covered in wash foam" loading="lazy"><figcaption>Corvette Z06</figcaption></figure>
-    <figure><img src="jag2.jpg" alt="A Jaguar F-Type after its in and out detail" loading="lazy"><figcaption>Jaguar F-Type</figcaption></figure>
-    <figure><img src="gle3.jpg" alt="A Mercedes-Benz GLE detailed by Ascend" loading="lazy"><figcaption>Mercedes-Benz GLE</figcaption></figure>
-    <figure><img src="lexus.jpg" alt="A Lexus RX 350 after its detail and ceramic sealant" loading="lazy"><figcaption>Lexus RX 350</figcaption></figure>
-    <figure><img src="gle6.jpg" alt="A Mercedes-Benz GLE after a full detail" loading="lazy"><figcaption>Mercedes-Benz GLE</figcaption></figure>
-    <figure><img src="jag3.jpg" alt="A Jaguar F-Type coupe on a driveway after detailing" loading="lazy"><figcaption>Jaguar F-Type</figcaption></figure>
+    <figure data-ig="https://www.instagram.com/p/DfDdwFeCdjj/" tabindex="0" role="button" aria-label="View photo: Corvette Z06"><img src="z06.jpg" alt="A gray Corvette Z06 covered in wash foam" loading="lazy"><figcaption>Corvette Z06</figcaption></figure>
+    <figure data-ig="https://www.instagram.com/p/DfxwxKBGmfq/" tabindex="0" role="button" aria-label="View photo: Jaguar F-Type interior"><img src="jag2.jpg" alt="A Jaguar F-Type after its in and out detail" loading="lazy"><figcaption>Jaguar F-Type</figcaption></figure>
+    <figure data-ig="https://www.instagram.com/p/DgBV1S-jBQ_/" tabindex="0" role="button" aria-label="View photo: Mercedes-Benz GLE"><img src="gle3.jpg" alt="A Mercedes-Benz GLE detailed by Ascend" loading="lazy"><figcaption>Mercedes-Benz GLE</figcaption></figure>
+    <figure data-ig="https://www.instagram.com/p/DZ0Fur0C3dh/" tabindex="0" role="button" aria-label="View photo: Lexus RX 350"><img src="lexus.jpg" alt="A Lexus RX 350 after its detail and ceramic sealant" loading="lazy"><figcaption>Lexus RX 350</figcaption></figure>
+    <figure data-ig="https://www.instagram.com/p/DgBV1S-jBQ_/" tabindex="0" role="button" aria-label="View photo: Mercedes-Benz GLE interior"><img src="gle6.jpg" alt="A Mercedes-Benz GLE after a full detail" loading="lazy"><figcaption>Mercedes-Benz GLE</figcaption></figure>
+    <figure data-ig="https://www.instagram.com/p/DfxwxKBGmfq/" tabindex="0" role="button" aria-label="View photo: Jaguar F-Type interior"><img src="jag3.jpg" alt="A Jaguar F-Type coupe on a driveway after detailing" loading="lazy"><figcaption>Jaguar F-Type</figcaption></figure>
   </div>
   <div class="film-prog"><i id="filmProg"></i></div>
 </section>
@@ -393,7 +471,7 @@ footer .pol p{margin-top:.35rem}
 </section>
 
 <!-- LOCATION -->
-<section style="padding-top:0">
+<section style="padding-top:0;padding-bottom:3.4rem">
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow" data-i18n="locEyebrow">Miramar, Florida · Mobile service</p>
@@ -476,6 +554,17 @@ footer .pol p{margin-top:.35rem}
   </div>
 </footer>
 
+<!-- LIGHTBOX -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lb-x" id="lbClose" type="button" aria-label="Close">&times;</button>
+  <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous photo">&#8249;</button>
+  <figure class="lb-fig">
+    <img id="lbImg" src="" alt="">
+    <figcaption><span id="lbCap"></span><a id="lbIg" href="#" target="_blank" rel="noopener" data-i18n="lbIg">See it on Instagram</a></figcaption>
+  </figure>
+  <button class="lb-nav next" id="lbNext" type="button" aria-label="Next photo">&#8250;</button>
+</div>
+
 <div class="stickybar" id="stickybar">
   <div class="blob">
     <a class="pkg" href="#packages" data-i18n="barPackages">Packages</a>
@@ -490,6 +579,7 @@ var $=function(s){return document.querySelector(s)};
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var REDUCE=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var lang='en';
+var filmMoved=false;
 
 /* loader */
 window.addEventListener('load',function(){setTimeout(function(){$('#loader').classList.add('done')},450)});
@@ -549,8 +639,8 @@ $('#tickerTrack').innerHTML=tickHTML+tickHTML+tickHTML+tickHTML;
   function upd(){var max=t.scrollWidth-t.clientWidth;if(prog)prog.style.width=(12+(max>0?(t.scrollLeft/max)*88:0))+'%';}
   t.addEventListener('scroll',upd,{passive:true});upd();
   var down=false,sx=0,sl=0;
-  t.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=t.scrollLeft;t.classList.add('dragging');});
-  window.addEventListener('pointermove',function(e){if(!down)return;t.scrollLeft=sl-(e.clientX-sx);});
+  t.addEventListener('pointerdown',function(e){filmMoved=false;if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=t.scrollLeft;t.classList.add('dragging');});
+  window.addEventListener('pointermove',function(e){if(!down)return;if(Math.abs(e.clientX-sx)>6)filmMoved=true;t.scrollLeft=sl-(e.clientX-sx);});
   window.addEventListener('pointerup',function(){down=false;t.classList.remove('dragging');});
 })();
 
@@ -559,6 +649,101 @@ $('#tickerTrack').innerHTML=tickHTML+tickHTML+tickHTML+tickHTML;
   var phs=$$('.phrases .ph');if(!phs.length||REDUCE)return;var i=0;
   setInterval(function(){phs[i].classList.remove('on');i=(i+1)%phs.length;phs[i].classList.add('on')},3400);
 })();
+
+/* PROCESS SHOWCASE: auto-advance ~3.2s, chips jump, hold to pause */
+var stepData={
+en:[
+ ['Step 01 · Mobile','We come to you.','Ascend is fully mobile. Your driveway becomes the detail studio.'],
+ ['Step 02 · Wash','Foam bath and hand wash.','Thick foam loosens the dirt first, then a careful hand wash, panel by panel.'],
+ ['Step 03 · Interior','Interior reset.','Seats, mats, dash and glass, cleaned and vacuumed back to fresh.'],
+ ['Step 04 · Shine','Shine and seal.','The finish, checked in the light. Ask about the ceramic sealant for longer protection.']],
+es:[
+ ['Paso 01 · Móvil','Vamos hasta ti.','Ascend es totalmente móvil. Tu entrada se convierte en el estudio de detallado.'],
+ ['Paso 02 · Lavado','Baño de espuma y lavado a mano.','La espuma gruesa afloja la suciedad primero, luego un lavado a mano cuidadoso, panel por panel.'],
+ ['Paso 03 · Interior','Interior renovado.','Asientos, alfombras, tablero y cristales, limpios y aspirados hasta sentirse nuevos.'],
+ ['Paso 04 · Brillo','Brillo y sellado.','El acabado se revisa bajo la luz. Pregunta por el sellador cerámico para una protección más duradera.']]
+};
+var stepIdx=0;
+function setStep(i){
+  stepIdx=i;
+  $$('#scStage .sc-img').forEach(function(im,k){im.classList.toggle('on',k===i)});
+  $$('.sc-chip').forEach(function(c){c.classList.toggle('on',+c.dataset.step===i)});
+  var d=stepData[lang][i];
+  $('#scN').textContent=d[0];$('#scH').textContent=d[1];$('#scP').textContent=d[2];
+  $$('#scStage .sc-seg i').forEach(function(f,k){f.style.width=k<i?'100%':'0'});
+}
+(function(){
+  var stage=$('#scStage');if(!stage)return;
+  var DUR=3200,t0=null,elapsed=0,paused=false,inView=false,raf=null;
+  function loop(ts){
+    if(!inView||paused||REDUCE){raf=null;return}
+    if(t0===null)t0=ts-elapsed;
+    elapsed=ts-t0;
+    if(elapsed>=DUR){setStep((stepIdx+1)%4);elapsed=0;t0=ts;}
+    var f=stage.querySelectorAll('.sc-seg i')[stepIdx];
+    if(f)f.style.width=Math.min(100,(elapsed/DUR)*100)+'%';
+    raf=requestAnimationFrame(loop);
+  }
+  function kick(){if(raf===null&&inView&&!paused&&!REDUCE)raf=requestAnimationFrame(loop)}
+  $$('.sc-chip').forEach(function(c){c.addEventListener('click',function(){setStep(+c.dataset.step);elapsed=0;t0=null;kick()})});
+  stage.addEventListener('pointerdown',function(){paused=true});
+  window.addEventListener('pointerup',function(){if(paused){paused=false;t0=null;kick()}});
+  new IntersectionObserver(function(en){inView=en[0].isIntersecting;if(inView)kick()},{threshold:0.25}).observe(stage);
+  setStep(0);
+})();
+
+/* PACKAGE EXPANDERS */
+$$('.inc-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var box=b.nextElementSibling,open=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded',String(!open));
+    b.querySelector('i').textContent=open?'+':'–';
+    box.style.maxHeight=open?'0':box.scrollHeight+'px';
+  });
+});
+
+/* FILMSTRIP LIGHTBOX */
+var lbData=[
+ {en:'Corvette Z06 · Full detail',es:'Corvette Z06 · Detallado completo'},
+ {en:'Jaguar F-Type · Interior, in & out',es:'Jaguar F-Type · Interior, interior y exterior'},
+ {en:'Mercedes-Benz GLE · Full detail',es:'Mercedes-Benz GLE · Detallado completo'},
+ {en:'Lexus RX 350 · Detail and ceramic sealant',es:'Lexus RX 350 · Detallado y sellador cerámico'},
+ {en:'Mercedes-Benz GLE · Interior after a full detail',es:'Mercedes-Benz GLE · Interior tras un detallado completo'},
+ {en:'Jaguar F-Type · Interior, in & out',es:'Jaguar F-Type · Interior, interior y exterior'}
+];
+var lbIdx=0;
+function lbShow(i){
+  var figs=$$('#filmTrack figure');if(!figs.length)return;
+  lbIdx=(i+figs.length)%figs.length;
+  var img=figs[lbIdx].querySelector('img');
+  var li=$('#lbImg');li.src=img.getAttribute('src');li.alt=img.getAttribute('alt');
+  $('#lbCap').textContent=lbData[lbIdx][lang];
+  $('#lbIg').href=figs[lbIdx].dataset.ig;
+}
+function lbOpen(i){
+  lbShow(i);
+  $('#lightbox').hidden=false;
+  document.body.style.overflow='hidden';
+  $('#lbClose').focus();
+}
+function lbCloseFn(){
+  $('#lightbox').hidden=true;
+  document.body.style.overflow='';
+}
+$$('#filmTrack figure').forEach(function(f,i){
+  f.addEventListener('click',function(){if(filmMoved){filmMoved=false;return}lbOpen(i)});
+  f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();lbOpen(i)}});
+});
+$('#lbClose').addEventListener('click',lbCloseFn);
+$('#lbPrev').addEventListener('click',function(){lbShow(lbIdx-1)});
+$('#lbNext').addEventListener('click',function(){lbShow(lbIdx+1)});
+$('#lightbox').addEventListener('click',function(e){if(e.target===this)lbCloseFn()});
+document.addEventListener('keydown',function(e){
+  if($('#lightbox').hidden)return;
+  if(e.key==='Escape')lbCloseFn();
+  else if(e.key==='ArrowLeft')lbShow(lbIdx-1);
+  else if(e.key==='ArrowRight')lbShow(lbIdx+1);
+});
 
 /* serve tabs */
 var serveData={
@@ -681,10 +866,16 @@ heroEyebrow:'Ascend Auto Detailing · Servicio móvil',
 heroSub:'Detallado móvil en Miramar y el condado de Broward. Nosotros vamos hasta ti.',
 ctaPackages:'Ver paquetes',ctaDM:'Reservar por DM',washHint:'Desliza para lavarlo',
 ph1:'Le confiaron un hipercoche de $3 millones.',ph2:'Servicio móvil. Vamos hasta ti.',ph3:'Interior y exterior, bien hecho.',
-st1n:'Paso 01 · Móvil',st1h:'Vamos hasta ti.',st1p:'Ascend es totalmente móvil. Tu entrada se convierte en el estudio de detallado.',
-st2n:'Paso 02 · Lavado',st2h:'Baño de espuma y lavado a mano.',st2p:'La espuma gruesa afloja la suciedad primero, luego un lavado a mano cuidadoso, panel por panel.',
-st3n:'Paso 03 · Interior',st3h:'Interior renovado.',st3p:'Asientos, alfombras, tablero y cristales, limpios y aspirados hasta sentirse nuevos.',
-st4n:'Paso 04 · Brillo',st4h:'Brillo y sellado.',st4p:'El acabado se revisa bajo la luz. Pregunta por el sellador cerámico para una protección más duradera.',
+procEyebrow:'El proceso',procH:'Cuatro pasos. Una visita.',
+chip1:'01 · Móvil',chip2:'02 · Lavado',chip3:'03 · Interior',chip4:'04 · Brillo',
+incLabel:'Qué incluye',
+i1a:'Baño de espuma',i1b:'Lavado a mano, panel por panel',i1c:'Rines y llantas limpios',i1d:'Cristales exteriores',i1e:'Brillo en las llantas',
+i2a:'Lavado a mano ligero',i2b:'Rines y cristales',i2c:'Aspirado interior',i2d:'Tablero y consola limpios',i2e:'Cristales interiores',
+i3a:'Baño de espuma y lavado a mano',i3b:'Rines, llantas y cristales',i3c:'Aspirado interior completo',i3d:'Asientos, tablero y consola limpios',i3e:'Cristales interiores',
+i4a:'Baño de espuma y lavado a mano',i4b:'Rines, llantas y brillo',i4c:'Aspirado interior completo, alfombras incluidas',i4d:'Asientos, tablero, consola y molduras',i4e:'Todos los cristales, por dentro y por fuera',
+i5a:'Baño de espuma y lavado a mano',i5b:'Rines, llantas y cristales',i5c:'Aspirado interior completo',i5d:'Asientos, tablero y consola limpios',i5e:'Cristales interiores y molduras',
+i6a:'Lavado exterior completo, de arriba abajo',i6b:'Rines, llantas y brillo',i6c:'Aspirado interior completo',i6d:'Asientos, tablero, consola y molduras',i6e:'Todos los cristales, por dentro y por fuera',
+lbIg:'Verlo en Instagram',
 svcEyebrow:'Los paquetes',svcH:'Elige tu detallado.',svcP:'Paquetes reales a precios reales. Daniel confirma tu precio final por DM.',
 pkg1T:'Exterior Básico',pkg1P:'Baño de espuma, lavado a mano, rines, llantas y cristales. El exterior, limpio como debe ser.',
 pkg2T:'Mini Detallado',pkg2P:'Un refresco ligero de interior y exterior para carros que ya están casi limpios.',pkg2Price:'Pregunta el precio por DM',askIg:'Preguntar en Instagram',
@@ -693,7 +884,6 @@ pkg4T:'Detallado Completo',pkg4P:'El detallado completo de exterior e interior. 
 pkg5T:'Interior y Exterior Estándar',pkg5P:'Nuestro detallado estándar de interior y exterior, el servicio regular completo.',
 pkg6T:'Interior y Exterior Regular',pkg6P:'El servicio regular de interior y exterior, de arriba abajo, por dentro y por fuera.',
 from:'Desde',pick:'Elegir este paquete',
-dirtEyebrow:'La transformación',dirtH:'El carro más sucio que ha limpiado. Recuperado.',dirtP:'Las alfombras solas contaban la historia. Daniel limpió todo el interior hasta recuperarlo. Mira la transformación completa en su Instagram.',dirtBtn:'Verlo en Instagram',
 serveEyebrow:'A quién servimos',serveH:'Hecho para tu forma de manejar.',
 serveT1:'De diario',serveT2:'SUV familiares',serveT3:'Exóticos y de fin de semana',
 filmEyebrow:'El trabajo',filmH:'Carros recientes.',
@@ -723,6 +913,8 @@ function setLang(l){
   $('#btn-en').classList.toggle('on',l==='en');
   $('#btn-es').classList.toggle('on',l==='es');
   setServe(serveIdx);
+  setStep(stepIdx);
+  if(!$('#lightbox').hidden)lbShow(lbIdx);
 }
 $('#btn-en').addEventListener('click',function(){setLang('en')});
 $('#btn-es').addEventListener('click',function(){setLang('es')});
