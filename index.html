@@ -29,12 +29,12 @@ img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-section{padding:4.4rem 0;scroll-margin-top:84px}
+section{padding:3.5rem 0;scroll-margin-top:84px}
 section.alt{background:var(--alt)}
 h1,h2{font-family:var(--mont);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05;color:var(--head)}
 h2{font-size:clamp(1.75rem,6vw,2.7rem)}
 .eyebrow{font:700 .7rem var(--mont);letter-spacing:.3em;text-transform:uppercase;color:var(--ice)}
-.sec-head{max-width:640px;margin-bottom:2.2rem}
+.sec-head{max-width:640px;margin-bottom:1.7rem}
 .sec-head h2{margin:.65rem 0 .7rem}
 .sec-head p{color:var(--body)}
 .sample-banner{background:var(--ice);color:#0A0A0B;text-align:center;font:600 .8rem var(--sans);letter-spacing:.06em;padding:.55rem 1rem}
@@ -91,24 +91,30 @@ html.anim .reveal.in{opacity:1;transform:none}
 @keyframes tick{to{transform:translateX(-50%)}}
 /* SERVICES */
 .svc-grid{display:grid;gap:1.1rem}
-.svc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.7rem;transform-style:preserve-3d;will-change:transform;display:flex;flex-direction:column}
+.svc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.45rem;transform-style:preserve-3d;will-change:transform;display:flex;flex-direction:column}
 .svc.lead{border:1.5px solid var(--ice);box-shadow:0 0 0 1px var(--ice),0 14px 44px rgba(127,178,255,.14)}
 .svc .most{position:absolute;top:-13px;left:1.4rem;background:var(--ice);color:#081120;font:800 .66rem var(--mont);letter-spacing:.22em;text-transform:uppercase;padding:.34rem .8rem;border-radius:999px}
 .svc h3{font-family:var(--mont);font-weight:800;text-transform:uppercase;letter-spacing:.01em;font-size:1.3rem;color:var(--head);line-height:1.15;margin-bottom:.55rem}
-.svc p{font-size:.95rem;flex:1}
-.svc .price{font-family:var(--mont);font-weight:700;font-size:1.75rem;color:var(--silver);margin:1.15rem 0 1.15rem}
+.svc p{font-size:.95rem}
+.incl-label{font:700 .66rem var(--mont);letter-spacing:.26em;text-transform:uppercase;color:var(--ice);margin-top:.95rem}
+.incl{list-style:none;margin:.55rem 0 0;flex:1}
+.incl li{position:relative;padding:.24rem 0 .24rem 1.55rem;color:var(--silver);font-size:.9rem;border-bottom:1px solid rgba(38,38,46,.55)}
+.incl li:last-child{border-bottom:0}
+.incl li::before{content:"";position:absolute;left:.12rem;top:.55rem;width:.48rem;height:.26rem;border-left:2px solid var(--ice);border-bottom:2px solid var(--ice);transform:rotate(-45deg)}
+.svc .price{font-family:var(--mont);font-weight:700;font-size:1.75rem;color:var(--silver);margin:.9rem 0 .9rem}
 .svc .price.dm{font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;padding-top:.55rem}
-.svc .btn{width:100%}
+.svc .btn{width:100%;padding-top:.8rem;padding-bottom:.8rem}
 .svc .btn.line{background:transparent;color:var(--ice)}
 @media(min-width:860px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
 /* BEFORE / AFTER */
-.ba-grid{display:grid;gap:1.6rem}
-.ba-wrap figcaption{margin-top:.7rem;font:700 .82rem var(--mont);letter-spacing:.22em;text-transform:uppercase;color:var(--silver)}
+.ba-grid{display:grid;gap:1.3rem}
+.ba-wrap figcaption{margin-top:.55rem;font:700 .82rem var(--mont);letter-spacing:.22em;text-transform:uppercase;color:var(--silver)}
 .ba{--pos:50%;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .ba.sq{aspect-ratio:1/1}
 .ba.port{aspect-ratio:3/4}
 .ba.wide{aspect-ratio:25/16}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba.gle img{object-position:50% 35%}
 .ba .before-img{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 .ba-label{position:absolute;top:12px;z-index:3;background:rgba(10,10,11,.72);backdrop-filter:blur(3px);color:#fff;font:800 .66rem var(--mont);letter-spacing:.24em;text-transform:uppercase;padding:.4rem .7rem;border-radius:999px;pointer-events:none}
 .ba-label.bl{left:12px}
@@ -116,26 +122,64 @@ html.anim .reveal.in{opacity:1;transform:none}
 .ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--ice);z-index:4;pointer-events:none;box-shadow:0 0 18px rgba(127,178,255,.55)}
 .ba-grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--ice);color:#081120;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(0,0,0,.5)}
 @media(min-width:860px){.ba-grid{grid-template-columns:1fr 1fr;gap:1.8rem}}
+/* VIDEO SLOT */
+.vidsec{padding:0 0 3.5rem}
+.vid{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#000}
+.vid>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.vid-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,11,.85),rgba(10,10,11,.28) 55%,rgba(10,10,11,.35))}
+.vid-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.85rem;padding:1rem;text-align:center}
+.play{width:62px;height:62px;border-radius:50%;background:var(--ice);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5);flex:none}
+.vid-in p{color:#EDEDF2;font-size:.95rem;max-width:36ch;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+/* RECENT WORK */
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.work{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.work img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.work figcaption{padding:.5rem .8rem;font:700 .72rem var(--mont);letter-spacing:.2em;text-transform:uppercase;color:var(--silver)}
+@media(min-width:860px){.work-grid{grid-template-columns:repeat(3,1fr);gap:1.1rem}}
+/* WHY CHOOSE */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.why{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.15rem}
+.why svg{width:30px;height:30px;stroke:var(--ice);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.why h3{font:800 .86rem var(--mont);text-transform:uppercase;letter-spacing:.05em;color:var(--head);margin:.7rem 0 .35rem;line-height:1.3}
+.why p{font-size:.88rem}
+@media(min-width:860px){.why-grid{grid-template-columns:repeat(4,1fr)}}
+/* MEET DANIEL */
+.meet{display:grid;gap:1.4rem;align-items:center}
+.meet>img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+@media(max-width:859px){.meet>img{aspect-ratio:16/10}}
+.meet p{font-size:1.02rem;color:#D8D8DE;margin:.75rem 0 1.3rem;max-width:52ch}
+@media(min-width:860px){.meet{grid-template-columns:300px 1fr}}
+/* FAQ */
+.faq{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:0;color:var(--head);font:700 .98rem var(--sans);text-align:left;padding:1.05rem 2.2rem 1.05rem 0;cursor:pointer;position:relative;display:block}
+.faq-q .chev{position:absolute;right:.2rem;top:50%;transform:translateY(-50%);transition:transform .3s ease;color:var(--ice);font-size:1.35rem;line-height:1;font-weight:400}
+.faq-item.open .faq-q .chev{transform:translateY(-50%) rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 2.2rem 1.2rem 0;font-size:.95rem;max-width:62ch}
 /* STEPS */
-.steps{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 1.2rem}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem 1.2rem}
 .step{border-top:2px solid var(--line);padding-top:1rem}
 .step .num{font:800 1.55rem var(--mont);color:var(--ice);line-height:1}
 .step h3{font:800 .92rem var(--mont);text-transform:uppercase;letter-spacing:.06em;color:var(--head);margin:.55rem 0 .4rem}
 .step p{font-size:.9rem}
 @media(min-width:860px){.steps{grid-template-columns:repeat(4,1fr);gap:1.6rem}}
 /* SERVICE AREA */
-.chips{display:flex;flex-wrap:wrap;gap:.55rem}
-.chip{background:var(--card);border:1px solid var(--line);color:var(--silver);font:700 .76rem var(--mont);letter-spacing:.14em;text-transform:uppercase;padding:.6rem 1rem;border-radius:999px}
-.area-close{margin-top:1.8rem;font-size:1.02rem;color:var(--silver)}
+.area-base{display:flex;align-items:center;gap:.55rem;color:var(--head);font:700 .85rem var(--mont);letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.3rem}
+.area-base svg{width:20px;height:20px;stroke:var(--ice);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--silver);font:700 .76rem var(--mont);letter-spacing:.14em;text-transform:uppercase;padding:.52rem .5rem;border-radius:999px;text-align:center}
+@media(min-width:860px){.chips{grid-template-columns:repeat(4,1fr)}}
+.area-close{margin-top:1.3rem;font-size:1.02rem;color:var(--silver)}
 .area-close a{color:var(--ice);text-decoration:none;border-bottom:1px solid var(--ice);padding-bottom:1px;font-weight:600}
 /* FINAL CTA */
-.final{position:relative;overflow:hidden;text-align:center;padding:6.2rem 0}
+.final{position:relative;overflow:hidden;text-align:center;padding:4.6rem 0}
 .final-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 42%;transform:scale(1.42)}
 .final-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,11,.93),rgba(10,10,11,.55) 55%,rgba(10,10,11,.72))}
 .final-in{position:relative;z-index:2}
 .final h2{font-size:clamp(2rem,8.5vw,3.5rem);margin-bottom:1.7rem}
 /* FOOTER + STICKY */
-footer{border-top:1px solid var(--line);padding:1.6rem 0 7.5rem;color:var(--body);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:1.6rem 0 6.8rem;color:var(--body);font-size:.9rem}
 footer .cols{display:grid;gap:1.25rem}
 footer .flogo{display:flex;flex-direction:column;align-items:flex-start;gap:.85rem}
 footer .flogo b{font-family:var(--mont);font-weight:800;font-size:1.2rem;letter-spacing:.2em;color:var(--head)}
@@ -189,7 +233,7 @@ footer .pol p{margin-top:.35rem}
       <p class="eyebrow" data-i18n="heroEyebrow">Mobile Detailing · Broward County</p>
     </div>
     <h1><span class="w">Ascend</span> <span class="l2"><span class="w">Auto</span> <span class="w">Detailing</span></span></h1>
-    <p class="sub" data-i18n="heroSub">Premium detailing that comes to you in Broward County.</p>
+    <p class="sub" data-i18n="heroSub">Premium detailing that comes to you in Broward County. From $90.</p>
     <div class="cta-row">
       <a class="btn ice sheen" href="https://ig.me/m/ascend.auto.detailing" target="_blank" rel="noopener" data-i18n="ctaBook">Book via DM</a>
       <a class="btn ghost" href="#services" data-i18n="ctaPackages">View Packages</a>
@@ -213,18 +257,41 @@ footer .pol p{margin-top:.35rem}
         <span class="most" data-i18n="mostTag">Most Booked</span>
         <h3 data-i18n="pkg1T">In &amp; Out Detail</h3>
         <p data-i18n="pkg1P">Interior and exterior, done in one visit.</p>
+        <p class="incl-label" data-i18n="inclLabel">What&rsquo;s included</p>
+        <ul class="incl">
+          <li data-i18n="i1a">Wash + wax</li>
+          <li data-i18n="i1b">Wheels &amp; tires</li>
+          <li data-i18n="i1c">Windows</li>
+          <li data-i18n="i1d">Vacuum</li>
+          <li data-i18n="i1e">Interior wipe-down</li>
+          <li data-i18n="i1f">Door jambs</li>
+        </ul>
         <div class="price" data-i18n="pkg1Price">From $90</div>
         <a class="btn ice" href="https://ig.me/m/ascend.auto.detailing" target="_blank" rel="noopener" data-i18n="ctaBook">Book via DM</a>
       </article>
       <article class="svc reveal">
         <h3 data-i18n="pkg2T">Full Detail</h3>
         <p data-i18n="pkg2P">A deep interior and exterior detail, top to bottom.</p>
-        <div class="price dm" data-i18n="dmPrice">DM for price</div>
+        <p class="incl-label" data-i18n="inclLabel">What&rsquo;s included</p>
+        <ul class="incl">
+          <li data-i18n="i2a">Everything in In &amp; Out</li>
+          <li data-i18n="i2b">Shampoo seats &amp; carpets</li>
+          <li data-i18n="i2c">Steam clean</li>
+          <li data-i18n="i2d">Leather cleaned &amp; conditioned</li>
+          <li data-i18n="i2e">Deep trim clean</li>
+        </ul>
+        <div class="price" data-i18n="pkg2Price">From $90</div>
         <a class="btn line" href="https://ig.me/m/ascend.auto.detailing" target="_blank" rel="noopener" data-i18n="ctaBook">Book via DM</a>
       </article>
       <article class="svc reveal">
         <h3 data-i18n="pkg3T">Premium / Maintenance</h3>
         <p data-i18n="pkg3P">For repeat clients who want it kept perfect.</p>
+        <p class="incl-label" data-i18n="inclLabel">What&rsquo;s included</p>
+        <ul class="incl">
+          <li data-i18n="i3a">Everything in Full Detail</li>
+          <li data-i18n="i3b">Maintenance plan</li>
+          <li data-i18n="i3c">Priority booking</li>
+        </ul>
         <div class="price dm" data-i18n="dmPrice">DM for price</div>
         <a class="btn line" href="https://ig.me/m/ascend.auto.detailing" target="_blank" rel="noopener" data-i18n="ctaBook">Book via DM</a>
       </article>
@@ -232,7 +299,22 @@ footer .pol p{margin-top:.35rem}
   </div>
 </section>
 
-<!-- 4. BEFORE / AFTER GALLERY -->
+<!-- 4. VIDEO SLOT (placeholder panel; Daniel's real 10-second clip replaces the poster when it lands) -->
+<section class="vidsec" id="video">
+  <div class="wrap">
+    <p class="eyebrow reveal" style="margin-bottom:1.1rem" data-i18n="vidEyebrow">In Action</p>
+    <div class="vid reveal">
+      <img src="mustang.jpg" alt="A Ford Mustang during a detail by Ascend Auto Detailing" loading="lazy">
+      <div class="vid-shade"></div>
+      <div class="vid-in">
+        <span class="play"><svg width="22" height="24" viewBox="0 0 22 24" fill="none" aria-hidden="true"><path d="M3 2.5v19l17-9.5-17-9.5z" fill="#081120"/></svg></span>
+        <p data-i18n="vidLine">Daniel&rsquo;s 10-second detail clip drops in here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. BEFORE / AFTER GALLERY -->
 <section class="alt" id="gallery">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -252,7 +334,7 @@ footer .pol p{margin-top:.35rem}
         <figcaption>Audi R8</figcaption>
       </figure>
       <figure class="ba-wrap reveal">
-        <div class="ba port" data-ba tabindex="0" role="slider" aria-label="Mercedes-Benz GLE 450 before and after slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <div class="ba sq gle" data-ba tabindex="0" role="slider" aria-label="Mercedes-Benz GLE 450 before and after slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
           <img src="gle1.jpg" alt="A white Mercedes-Benz GLE 450 after its full detail" loading="lazy">
           <img class="before-img" src="gle-dirty.jpg" alt="" aria-hidden="true" loading="lazy">
           <span class="ba-label bl" data-i18n="baBefore">Before</span>
@@ -262,30 +344,70 @@ footer .pol p{margin-top:.35rem}
         <figcaption>Mercedes-Benz GLE 450</figcaption>
       </figure>
       <figure class="ba-wrap reveal">
-        <div class="ba port" data-ba tabindex="0" role="slider" aria-label="Jaguar F-Type before and after slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-          <img src="jag1.jpg" alt="A Jaguar F-Type after its in and out detail" loading="lazy">
-          <img class="before-img" src="jag-dirty.jpg" alt="" aria-hidden="true" loading="lazy">
+        <div class="ba sq gle" data-ba tabindex="0" role="slider" aria-label="Mercedes-Benz GLE interior before and after slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img src="gle4.jpg" alt="A Mercedes-Benz GLE interior after a full interior detail" loading="lazy">
+          <img class="before-img" src="gle4-dirty.jpg" alt="" aria-hidden="true" loading="lazy">
           <span class="ba-label bl" data-i18n="baBefore">Before</span>
           <span class="ba-label br" data-i18n="baAfter">After</span>
           <div class="ba-handle"><span class="ba-grip"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M6 1L1 7l5 6M14 1l5 6-5 6" stroke="#081120" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
         </div>
-        <figcaption>Jaguar F-Type</figcaption>
-      </figure>
-      <figure class="ba-wrap reveal">
-        <div class="ba wide" data-ba tabindex="0" role="slider" aria-label="Lexus RX 350 before and after slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-          <img src="lexus-clean.jpg" alt="A Lexus RX 350 shining after its detail" loading="lazy">
-          <img class="before-img" src="lexus.jpg" alt="" aria-hidden="true" loading="lazy">
-          <span class="ba-label bl" data-i18n="baBefore">Before</span>
-          <span class="ba-label br" data-i18n="baAfter">After</span>
-          <div class="ba-handle"><span class="ba-grip"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M6 1L1 7l5 6M14 1l5 6-5 6" stroke="#081120" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-        </div>
-        <figcaption>Lexus RX 350</figcaption>
+        <figcaption>Mercedes GLE · Interior</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<!-- 5. HOW IT WORKS -->
+<!-- 6. RECENT WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-i18n="workEyebrow">Recent Work</p>
+      <h2 data-i18n="workH">Fresh off the driveway.</h2>
+    </div>
+    <div class="work-grid">
+      <figure class="work reveal"><img src="jag1.jpg" alt="A Jaguar F-Type after its detail" loading="lazy"><figcaption>Jaguar F-Type</figcaption></figure>
+      <figure class="work reveal"><img src="lexus-clean.jpg" alt="A Lexus RX 350 after its detail" loading="lazy"><figcaption>Lexus RX 350</figcaption></figure>
+      <figure class="work reveal"><img src="z06.jpg" alt="A Chevrolet Corvette Z06 after its detail" loading="lazy"><figcaption>Corvette Z06</figcaption></figure>
+      <figure class="work reveal"><img src="porsche918.jpg" alt="A Porsche 918 Spyder during a foam wash" loading="lazy"><figcaption>Porsche 918 Spyder</figcaption></figure>
+      <figure class="work reveal"><img src="mazda.jpg" alt="A Mazda 3 after its detail" loading="lazy"><figcaption>Mazda 3</figcaption></figure>
+      <figure class="work reveal"><img src="gle2.jpg" alt="A Mercedes-Benz GLE after its detail" loading="lazy"><figcaption>Mercedes-Benz GLE</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7. WHY CHOOSE ASCEND -->
+<section class="alt" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-i18n="whyEyebrow">Why Ascend</p>
+      <h2 data-i18n="whyH">Why choose Ascend.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7.2-5.6-7.2-11.1a7.2 7.2 0 1 1 14.4 0C19.2 15.9 12 21.5 12 21.5z"/><circle cx="12" cy="10" r="2.7"/></svg>
+        <h3 data-i18n="why1T">We Come to You</h3>
+        <p data-i18n="why1P">Mobile service at your home or work.</p>
+      </div>
+      <div class="why reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.7 4.9 4.9 1.7-4.9 1.7L12 16.7l-1.7-4.9-4.9-1.7 4.9-1.7L12 3.5z"/><path d="M18.6 15.6l.8 2.3 2.3.8-2.3.8-.8 2.3-.8-2.3-2.3-.8 2.3-.8.8-2.3z"/></svg>
+        <h3 data-i18n="why2T">Detailed by Hand</h3>
+        <p data-i18n="why2P">Every panel and stitch checked.</p>
+      </div>
+      <div class="why reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 4 16h12l5 4.5V5.5A1.5 1.5 0 0 0 20 4z" transform="scale(.92) translate(1,1)"/></svg>
+        <h3 data-i18n="why3T">Book in One DM</h3>
+        <p data-i18n="why3P">No forms, no accounts, one message.</p>
+      </div>
+      <div class="why reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.2c1.3-3.5 3.9-5.2 7.2-5.2s5.9 1.7 7.2 5.2"/></svg>
+        <h3 data-i18n="why4T">One Owner, Every Car</h3>
+        <p data-i18n="why4P">Daniel details your car himself, start to finish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. HOW IT WORKS -->
 <section id="how">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -301,7 +423,53 @@ footer .pol p{margin-top:.35rem}
   </div>
 </section>
 
-<!-- 6. SERVICE AREA -->
+<!-- 9. MEET DANIEL -->
+<section class="alt" id="meet">
+  <div class="wrap">
+    <div class="meet reveal">
+      <img src="gle5.jpg" alt="Detailing work in progress on a Mercedes-Benz GLE" loading="lazy">
+      <div>
+        <p class="eyebrow" data-i18n="meetEyebrow">Meet Daniel</p>
+        <p data-i18n="meetP">Ascend is Daniel Ruiz, a Miramar detailer who brings the full detail to your driveway. Every booking is a DM away, and every car is finished by his hands.</p>
+        <a class="btn ice" href="https://ig.me/m/ascend.auto.detailing" target="_blank" rel="noopener" data-i18n="ctaDaniel">DM Daniel</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-i18n="faqEyebrow">FAQ</p>
+      <h2 data-i18n="faqH">Questions, answered.</h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q1">Do you need water or power?</span><span class="chev" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="a1">No. Daniel brings what he needs. A regular driveway or parking spot is enough room to work.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q2">How long does a detail take?</span><span class="chev" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="a2">It depends on the package and the vehicle. Daniel confirms the time when you book on DM.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q3">What if it rains?</span><span class="chev" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="a3">Daniel will reschedule with you on DM at no stress. Broward weather moves fast.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q4">What areas do you cover?</span><span class="chev" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="a4">All of Broward County, based in Miramar. The full city list is below.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q5">How do I pay?</span><span class="chev" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="a5">Daniel confirms payment options when you book on DM.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. SERVICE AREA -->
 <section class="alt" id="area">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -309,6 +477,7 @@ footer .pol p{margin-top:.35rem}
       <h2 data-i18n="areaH">Service Area</h2>
       <p data-i18n="areaP">Based in Miramar, covering Broward County. If your city is on the list, we come to you.</p>
     </div>
+    <p class="area-base reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7.2-5.6-7.2-11.1a7.2 7.2 0 1 1 14.4 0C19.2 15.9 12 21.5 12 21.5z"/><circle cx="12" cy="10" r="2.7"/></svg><span data-i18n="areaBase">Based in Miramar</span></p>
     <div class="chips reveal">
       <span class="chip">Miramar</span><span class="chip">Pembroke Pines</span><span class="chip">Davie</span><span class="chip">Weston</span><span class="chip">Cooper City</span><span class="chip">Plantation</span><span class="chip">Sunrise</span><span class="chip">Hollywood</span><span class="chip">Hallandale Beach</span><span class="chip">Fort Lauderdale</span><span class="chip">Coral Springs</span><span class="chip">Parkland</span><span class="chip">Coconut Creek</span><span class="chip">Pompano Beach</span><span class="chip">Deerfield Beach</span><span class="chip">Dania Beach</span>
     </div>
@@ -316,7 +485,7 @@ footer .pol p{margin-top:.35rem}
   </div>
 </section>
 
-<!-- 7. FINAL CTA -->
+<!-- 12. FINAL CTA -->
 <section class="final" id="final">
   <img class="final-img" src="r8-exterior.jpg" alt="" aria-hidden="true" loading="lazy">
   <div class="final-shade"></div>
@@ -326,7 +495,7 @@ footer .pol p{margin-top:.35rem}
   </div>
 </section>
 
-<!-- 8. FOOTER -->
+<!-- 13. FOOTER -->
 <footer>
   <div class="wrap cols">
     <div>
@@ -480,11 +649,29 @@ window.addEventListener('scroll',function(){
   lastY=y;
 },{passive:true});
 
+/* FAQ accordion: one open at a time, tap to toggle */
+$$('.faq-item').forEach(function(item){
+  var btn=item.querySelector('.faq-q'),panel=item.querySelector('.faq-a');
+  btn.addEventListener('click',function(){
+    var isOpen=item.classList.contains('open');
+    $$('.faq-item.open').forEach(function(o){
+      o.classList.remove('open');
+      o.querySelector('.faq-a').style.maxHeight='';
+      o.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      panel.style.maxHeight=panel.scrollHeight+'px';
+      btn.setAttribute('aria-expanded','true');
+    }
+  });
+});
+
 /* language */
 var ES={
 banner:'Diseño de muestra por Seba Sites',
 heroEyebrow:'Detallado Móvil · Condado de Broward',
-heroSub:'Detallado premium que va hasta ti en el condado de Broward.',
+heroSub:'Detallado premium que va hasta ti en el condado de Broward. Desde $90.',
 ctaBook:'Reservar por DM',ctaPackages:'Ver paquetes',ctaDM2:'Reservar por DM',
 svcEyebrow:'Paquetes',svcH:'Elige tu detallado.',svcP:'Detallado de verdad, hecho en tu casa. Elige un paquete y reserva con un solo DM.',
 mostTag:'El más pedido',
@@ -504,7 +691,27 @@ areaClose:'¿No ves tu ciudad? <a href="'+IG+'" target="_blank" rel="noopener">E
 finalH:'Tu carro. En otro nivel.',
 footP:'Detallado móvil en Miramar y el condado de Broward.',
 polH:'Políticas',polLine:'Términos · Facturación · Privacidad',polUpd:'Políticas actualizadas en diciembre de 2026.',polGuar:'No se garantizan resultados; cada carro es diferente.',
-creditW:'Página web por',barPackages:'Paquetes'
+creditW:'Página web por',barPackages:'Paquetes',
+pkg2Price:'Desde $90',inclLabel:'Qué incluye',
+i1a:'Lavado + cera',i1b:'Ruedas y llantas',i1c:'Vidrios',i1d:'Aspirado',i1e:'Limpieza interior de superficies',i1f:'Jambas de puertas',
+i2a:'Todo lo del Interior y Exterior',i2b:'Shampoo en asientos y alfombras',i2c:'Limpieza a vapor',i2d:'Cuero limpio y acondicionado',i2e:'Limpieza profunda de molduras',
+i3a:'Todo lo del Detallado Completo',i3b:'Plan de mantenimiento',i3c:'Reserva prioritaria',
+vidEyebrow:'En Acción',vidLine:'Aquí va el video de 10 segundos de Daniel detallando.',
+workEyebrow:'Trabajos Recientes',workH:'Recién salidos de la entrada.',
+whyEyebrow:'Por Qué Ascend',whyH:'Por qué elegir Ascend.',
+why1T:'Vamos Hasta Ti',why1P:'Servicio móvil en tu casa o trabajo.',
+why2T:'Detallado a Mano',why2P:'Cada panel y costura revisados.',
+why3T:'Reserva con un DM',why3P:'Sin formularios, sin cuentas, un solo mensaje.',
+why4T:'Un Solo Dueño, Cada Carro',why4P:'Daniel detalla tu carro él mismo, de principio a fin.',
+meetEyebrow:'Conoce a Daniel',meetP:'Ascend es Daniel Ruiz, un detallador de Miramar que lleva el detallado completo hasta tu entrada. Cada reserva está a un DM de distancia, y cada carro lo termina con sus propias manos.',
+ctaDaniel:'DM a Daniel',
+faqEyebrow:'Preguntas',faqH:'Preguntas frecuentes.',
+q1:'¿Necesitas agua o electricidad?',a1:'No. Daniel trae lo que necesita. Una entrada o un estacionamiento regular es espacio suficiente para trabajar.',
+q2:'¿Cuánto dura un detallado?',a2:'Depende del paquete y del vehículo. Daniel confirma el tiempo cuando reservas por DM.',
+q3:'¿Qué pasa si llueve?',a3:'Daniel lo reprograma contigo por DM, sin estrés. El clima de Broward cambia rápido.',
+q4:'¿Qué áreas cubres?',a4:'Todo el condado de Broward, con base en Miramar. La lista completa de ciudades está abajo.',
+q5:'¿Cómo pago?',a5:'Daniel confirma las opciones de pago cuando reservas por DM.',
+areaBase:'Con base en Miramar'
 };
 var EN={};
 $$('[data-i18n]').forEach(function(el){EN[el.dataset.i18n]=el.innerHTML});
