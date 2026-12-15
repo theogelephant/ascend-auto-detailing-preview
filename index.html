@@ -124,7 +124,10 @@ html.anim .reveal.in{opacity:1;transform:none}
 @media(min-width:860px){.ba-grid{grid-template-columns:1fr 1fr;gap:1.8rem}}
 /* VIDEO SLOT */
 .vidsec{padding:0 0 3.5rem}
-.vid{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#000}
+.vid{display:block;position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#000;text-decoration:none;cursor:pointer;transition:transform .22s ease,filter .22s ease}
+.vid:hover{filter:brightness(1.12)}
+.vid:active{transform:scale(.985);filter:brightness(1.05)}
+.vid:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 .vid>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 .vid-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,11,.85),rgba(10,10,11,.28) 55%,rgba(10,10,11,.35))}
 .vid-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.85rem;padding:1rem;text-align:center}
@@ -299,18 +302,18 @@ footer .pol p{margin-top:.35rem}
   </div>
 </section>
 
-<!-- 4. VIDEO SLOT (placeholder panel; Daniel's real 10-second clip replaces the poster when it lands) -->
+<!-- 4. VIDEO SLOT (whole panel links out to Daniel's Corvette foam reel on Instagram) -->
 <section class="vidsec" id="video">
   <div class="wrap">
     <p class="eyebrow reveal" style="margin-bottom:1.1rem" data-i18n="vidEyebrow">In Action</p>
-    <div class="vid reveal">
-      <img src="mustang.jpg" alt="A Ford Mustang during a detail by Ascend Auto Detailing" loading="lazy">
+    <a class="vid reveal" href="https://www.instagram.com/p/DfDdwFeCdjj/" target="_blank" rel="noopener" aria-label="Watch Daniel foam a Corvette Z06 on Instagram">
+      <img src="z06.jpg" alt="A white Corvette Z06 during a foam wash by Ascend Auto Detailing" loading="lazy">
       <div class="vid-shade"></div>
       <div class="vid-in">
         <span class="play"><svg width="22" height="24" viewBox="0 0 22 24" fill="none" aria-hidden="true"><path d="M3 2.5v19l17-9.5-17-9.5z" fill="#081120"/></svg></span>
-        <p data-i18n="vidLine">Daniel&rsquo;s 10-second detail clip drops in here.</p>
+        <p data-i18n="vidLine">Watch Daniel foam a Corvette Z06.</p>
       </div>
-    </div>
+    </a>
   </div>
 </section>
 
@@ -696,7 +699,7 @@ pkg2Price:'Desde $90',inclLabel:'Qué incluye',
 i1a:'Lavado + cera',i1b:'Ruedas y llantas',i1c:'Vidrios',i1d:'Aspirado',i1e:'Limpieza interior de superficies',i1f:'Jambas de puertas',
 i2a:'Todo lo del Interior y Exterior',i2b:'Shampoo en asientos y alfombras',i2c:'Limpieza a vapor',i2d:'Cuero limpio y acondicionado',i2e:'Limpieza profunda de molduras',
 i3a:'Todo lo del Detallado Completo',i3b:'Plan de mantenimiento',i3c:'Reserva prioritaria',
-vidEyebrow:'En Acción',vidLine:'Aquí va el video de 10 segundos de Daniel detallando.',
+vidEyebrow:'En Acción',vidLine:'Mira a Daniel bañar un Corvette Z06 en espuma.',
 workEyebrow:'Trabajos Recientes',workH:'Recién salidos de la entrada.',
 whyEyebrow:'Por Qué Ascend',whyH:'Por qué elegir Ascend.',
 why1T:'Vamos Hasta Ti',why1P:'Servicio móvil en tu casa o trabajo.',
