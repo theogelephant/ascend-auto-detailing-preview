@@ -54,7 +54,8 @@ html.anim .reveal.in{opacity:1;transform:none}
 #loader.done{opacity:0;pointer-events:none}
 #loader{animation:loaderKill .6s ease 4.2s forwards}
 @keyframes loaderKill{to{opacity:0;visibility:hidden}}
-#loader img{width:92px;height:92px;border-radius:50%;border:1px solid var(--gold)}
+#loader img{width:92px;height:92px;border-radius:50%;border:1px solid var(--gold);animation:loaderFlip .7s ease both}
+@keyframes loaderFlip{from{transform:perspective(600px) rotateY(-90deg);opacity:0}to{transform:perspective(600px) rotateY(0deg);opacity:1}}
 #loader .bar{width:120px;height:2px;background:#26282e;overflow:hidden;border-radius:2px}
 #loader .bar i{display:block;height:100%;width:40%;background:var(--gold);animation:load 1s ease-in-out infinite alternate}
 @keyframes load{to{transform:translateX(180%)}}
@@ -65,6 +66,7 @@ html.anim .reveal.in{opacity:1;transform:none}
 .wash-stage .dirty{will-change:clip-path}
 .wash-seam{position:absolute;top:0;bottom:0;left:100%;width:3px;background:linear-gradient(180deg,transparent,#fff 30%,#fff 70%,transparent);box-shadow:0 0 34px 10px rgba(255,255,255,.4);opacity:0}
 .wash-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.42),transparent 34%,transparent 55%,rgba(10,10,11,.7))}
+.wash-stage .dust{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .wash-cap{margin:0 0 .9rem;font-family:var(--cond);font-weight:600;text-transform:uppercase;line-height:.98;letter-spacing:.01em;font-size:clamp(2.6rem,11vw,5.2rem);color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.5)}
 .wash-rest{transition:opacity .3s ease}
 .wash-final{display:none;margin-top:1rem;opacity:0;pointer-events:none;transition:opacity .4s ease}
@@ -93,7 +95,7 @@ html.anim .reveal.in{opacity:1;transform:none}
 .phrases .ph{position:absolute;left:24px;right:24px;font-family:var(--serif);font-size:clamp(1.7rem,6vw,2.9rem);line-height:1.15;opacity:0;transition:opacity .8s ease}
 .phrases .ph.on{opacity:1}
 /* PROCESS SHOWCASE */
-.process-sec{padding:3.4rem 0 3rem}
+.process-sec{padding:3.4rem 0 2.4rem}
 .process-sec .sec-head{margin-bottom:1.6rem}
 .sc-stage{position:relative;height:min(72vh,540px);border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000}
 .sc-stage .sc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
@@ -122,7 +124,7 @@ html.anim .reveal.in{opacity:1;transform:none}
 .svc .pick{display:inline-block;margin-top:1rem;color:var(--paper);font:600 .88rem var(--sans);text-decoration:none;border:0;border-bottom:1px solid var(--gold);padding:0 0 2px;cursor:pointer;background:none}
 @media(min-width:860px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
 /* TIGHT SECTIONS */
-.tight-sec{padding:3rem 0}
+.tight-sec{padding:2.5rem 0}
 /* PACKAGE EXPANDERS */
 .svc .inc-btn{display:flex;align-items:center;gap:.5rem;margin-top:1.05rem;background:none;border:0;color:var(--gold);font:600 .85rem var(--sans);cursor:pointer;padding:0}
 .svc .inc-btn i{font-style:normal;font-size:1.15rem;line-height:1}
@@ -176,8 +178,16 @@ html.anim .reveal.in{opacity:1;transform:none}
 .fact{border-top:1px solid var(--line);padding:.9rem 0}
 .fact .k{font:600 .68rem var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
 .fact .v{font-family:var(--serif);font-size:1.25rem;margin-top:.25rem}
-.mapbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:250px}
-.mapbox iframe{width:100%;height:100%;min-height:250px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+.cover-panel{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(165deg,#17181d,#0e0e11);min-height:250px;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.4rem 1.4rem}
+.cover-topo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cover-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.cover-pinwrap{position:relative;width:74px;height:64px;display:flex;align-items:flex-start;justify-content:center}
+.cover-pin{position:relative;z-index:2;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+.cover-ring{position:absolute;left:50%;bottom:0;width:46px;height:15px;margin-left:-23px;border:2px solid rgba(199,162,58,.65);border-radius:50%;animation:pinPulse 2.4s ease-out infinite}
+@keyframes pinPulse{0%{transform:scale(.45);opacity:.9}70%{transform:scale(1.55);opacity:0}100%{transform:scale(1.55);opacity:0}}
+.cover-panel h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.1;color:var(--paper)}
+.cover-panel p{color:var(--muted);font-size:.98rem}
+.cover-panel .btn{margin-top:.55rem}
 @media(min-width:860px){.loc-grid{grid-template-columns:1fr 1.2fr}}
 /* CONFIGURATOR */
 .flow-sec{position:relative;overflow:hidden;background:var(--ink2);border-top:1px solid var(--line)}
@@ -199,11 +209,22 @@ html.anim .reveal.in{opacity:1;transform:none}
 .config-done p{color:var(--muted);max-width:44ch;margin:0 auto}
 .config-done .btn{margin-top:1.3rem}
 /* FOOTER + STICKY */
-footer{border-top:1px solid var(--line);padding:3rem 0 7.5rem;color:var(--muted);font-size:.9rem}
-footer .cols{display:grid;gap:1.6rem}
-footer .flogo{display:flex;align-items:center;gap:.7rem}
-footer .flogo img{width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);object-fit:cover}
+footer{border-top:1px solid var(--line);padding:1.6rem 0 7.5rem;color:var(--muted);font-size:.9rem}
+footer .cols{display:grid;gap:1.25rem}
+footer .flogo{display:flex;flex-direction:column;align-items:flex-start;gap:.85rem}
 footer .flogo b{font-family:var(--serif);font-weight:400;font-size:1.25rem;letter-spacing:.16em;color:var(--paper)}
+/* FOOTER BADGE: layered 3D coin (Brillo extrusion pattern) */
+.badge3d{width:150px;height:150px;perspective:700px;cursor:grab;touch-action:pan-y;flex:none}
+.badge3d:active{cursor:grabbing}
+.badge3d-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:spin3d 7s ease-in-out infinite}
+.badge3d.pause .badge3d-inner{animation-play-state:paused}
+@keyframes spin3d{0%{transform:rotateX(-10deg) rotateY(-32deg)}50%{transform:rotateX(-10deg) rotateY(32deg)}100%{transform:rotateX(-10deg) rotateY(-32deg)}}
+.badge-layer{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;background:#0A0A0B url('logo.jpg') center/cover no-repeat;object-fit:cover}
+.badge-layer.front{border:1px solid var(--gold)}
+/* SHEEN SWEEP on primary gold buttons */
+.sheen{position:relative;overflow:hidden}
+.sheen::after{content:"";position:absolute;top:-25%;bottom:-25%;left:0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-160%) skewX(-18deg);animation:sheenSweep 4.4s ease-in-out infinite;pointer-events:none}
+@keyframes sheenSweep{0%,58%{transform:translateX(-160%) skewX(-18deg)}88%,100%{transform:translateX(430%) skewX(-18deg)}}
 footer a{color:var(--silver)}
 footer .pol p{margin-top:.35rem}
 @media(min-width:860px){footer .cols{grid-template-columns:2fr 1fr 1fr}}
@@ -214,7 +235,7 @@ footer .pol p{margin-top:.35rem}
 .stickybar a.pkg{background:#26282e;color:var(--paper)}
 .stickybar a.book{background:var(--gold);color:#0A0A0B}
 .stickybar.hide .blob{transform:translateY(160%)}
-@media(prefers-reduced-motion:reduce){.ticker-track,#loader .bar i,.stickybar .blob{animation:none}}
+@media(prefers-reduced-motion:reduce){.ticker-track,#loader .bar i,.stickybar .blob,.badge3d-inner,#loader img,.cover-ring{animation:none}.sheen::after{display:none}}
 </style>
 </head>
 <body>
@@ -243,18 +264,19 @@ footer .pol p{margin-top:.35rem}
     <img class="car dirty" id="washDirty" src="r8-dirty.jpg" alt="The same Audi R8 covered in dirt before the detail">
     <div class="wash-seam" id="washSeam"></div>
     <div class="wash-shade"></div>
+    <canvas class="dust" id="dustCanvas" aria-hidden="true"></canvas>
     <div class="wash-ui" id="washUi">
       <div class="wash-cap" id="washCap"><span class="l1" data-i18n="capDirty">Bring it dirty.</span><span class="l2" data-i18n="capClean">We bring it back.</span></div>
       <div class="wash-rest" id="washRest">
         <p class="eyebrow" data-i18n="heroEyebrow">Ascend Auto Detailing · Mobile service</p>
         <p class="sub" data-i18n="heroSub">Mobile detailing in Miramar and Broward County. We come to you.</p>
         <div class="cta-row">
-          <a class="btn" href="#packages" data-i18n="ctaPackages">See packages</a>
+          <a class="btn sheen" href="#packages" data-i18n="ctaPackages">See packages</a>
           <a class="btn ghost" href="https://ig.me/m/ascend.auto.detailing" target="_blank" rel="noopener" data-i18n="ctaDM">Book by DM</a>
         </div>
       </div>
       <div class="wash-final cta-row" id="washFinal">
-        <a class="btn" href="#packages" data-i18n="ctaPackages">See packages</a>
+        <a class="btn sheen" href="#packages" data-i18n="ctaPackages">See packages</a>
         <a class="btn ghost" href="https://ig.me/m/ascend.auto.detailing" target="_blank" rel="noopener" data-i18n="ctaDM">Book by DM</a>
       </div>
     </div>
@@ -471,7 +493,7 @@ footer .pol p{margin-top:.35rem}
 </section>
 
 <!-- LOCATION -->
-<section style="padding-top:0;padding-bottom:3.4rem">
+<section style="padding-top:0;padding-bottom:1.6rem">
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow" data-i18n="locEyebrow">Miramar, Florida · Mobile service</p>
@@ -484,8 +506,31 @@ footer .pol p{margin-top:.35rem}
         <div class="fact"><div class="k" data-i18n="locK3">Booking</div><div class="v" data-i18n="locV3">Instagram DM</div></div>
         <div class="fact"><div class="k" data-i18n="locK4">Service type</div><div class="v" data-i18n="locV4">Mobile, at your home</div></div>
       </div>
-      <div class="mapbox reveal">
-        <iframe title="Map of Miramar, Florida" src="https://maps.google.com/maps?q=Miramar%2C%20FL&t=&z=11&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+      <div class="cover-panel reveal">
+        <svg class="cover-topo" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="#C7A23A">
+            <ellipse cx="300" cy="168" rx="52" ry="34" stroke-opacity=".20"/>
+            <ellipse cx="302" cy="170" rx="96" ry="62" stroke-opacity=".15"/>
+            <ellipse cx="298" cy="166" rx="142" ry="92" stroke-opacity=".12"/>
+            <ellipse cx="304" cy="172" rx="192" ry="126" stroke-opacity=".09"/>
+            <ellipse cx="296" cy="164" rx="246" ry="162" stroke-opacity=".07"/>
+            <ellipse cx="306" cy="174" rx="304" ry="200" stroke-opacity=".05"/>
+            <ellipse cx="72" cy="368" rx="42" ry="26" stroke-opacity=".12"/>
+            <ellipse cx="74" cy="370" rx="82" ry="50" stroke-opacity=".08"/>
+            <ellipse cx="70" cy="366" rx="126" ry="76" stroke-opacity=".05"/>
+            <ellipse cx="548" cy="52" rx="38" ry="24" stroke-opacity=".10"/>
+            <ellipse cx="550" cy="54" rx="74" ry="46" stroke-opacity=".06"/>
+          </g>
+        </svg>
+        <div class="cover-in">
+          <div class="cover-pinwrap">
+            <svg class="cover-pin" width="40" height="52" viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path d="M20 0C9 0 0 9 0 20c0 14.5 20 32 20 32s20-17.5 20-32C40 9 31 0 20 0z" fill="#C7A23A"/><circle cx="20" cy="19" r="8" fill="#0A0A0B"/></svg>
+            <span class="cover-ring" aria-hidden="true"></span>
+          </div>
+          <h3 data-i18n="covH">Based in Miramar</h3>
+          <p data-i18n="covP">Serving all of Broward County</p>
+          <a class="btn sheen" href="https://ig.me/m/ascend.auto.detailing" target="_blank" rel="noopener" data-i18n="covBtn">Book on Instagram DM</a>
+        </div>
       </div>
     </div>
   </div>
@@ -521,7 +566,7 @@ footer .pol p{margin-top:.35rem}
         <input id="fPhone" name="phone" type="tel" autocomplete="tel" required>
         <div class="estimate"><span class="k" data-i18n="estK">Estimate</span><span class="v" id="estVal">$50+</span></div>
         <p class="est-note" data-i18n="estNote">Final price confirmed by Daniel on DM.</p>
-        <button class="btn" type="submit" style="width:100%" data-i18n="cfgBtn">Request my detail</button>
+        <button class="btn sheen" type="submit" style="width:100%" data-i18n="cfgBtn">Request my detail</button>
       </div>
       <div class="config-done" id="configDone">
         <div class="big" data-i18n="doneH">Your request is ready.</div>
@@ -536,7 +581,12 @@ footer .pol p{margin-top:.35rem}
 <footer>
   <div class="wrap cols">
     <div>
-      <div class="flogo"><img src="logo.jpg" alt="Ascend Auto Detailing logo"><b>ASCEND</b></div>
+      <div class="flogo">
+        <div class="badge3d" id="badge3d" aria-hidden="true">
+          <div class="badge3d-inner" id="badge3dInner"><img class="badge-layer front" src="logo.jpg" alt=""></div>
+        </div>
+        <b>ASCEND</b>
+      </div>
       <p style="margin-top:.7rem" data-i18n="footP">Mobile detailing in Miramar and Broward County. Interior and exterior details, booked by DM.</p>
     </div>
     <div>
@@ -568,7 +618,7 @@ footer .pol p{margin-top:.35rem}
 <div class="stickybar" id="stickybar">
   <div class="blob">
     <a class="pkg" href="#packages" data-i18n="barPackages">Packages</a>
-    <a class="book" href="https://ig.me/m/ascend.auto.detailing" target="_blank" rel="noopener" data-i18n="ctaDM">Book by DM</a>
+    <a class="book sheen" href="https://ig.me/m/ascend.auto.detailing" target="_blank" rel="noopener" data-i18n="ctaDM">Book by DM</a>
   </div>
 </div>
 
@@ -849,6 +899,69 @@ $('#quoteForm').addEventListener('submit',function(e){
   size();window.addEventListener('resize',size);
 })();
 
+/* FOOTER BADGE: layered 3D coin (Brillo extrusion pattern), drag to spin */
+(function(){
+  var inner=$('#badge3dInner'),box=$('#badge3d');
+  if(!inner||!box)return;
+  for(var z=10;z>=1;z--){
+    var s=document.createElement('div');
+    s.className='badge-layer';
+    s.style.transform='translateZ('+(-z*1.4)+'px)';
+    s.style.filter='brightness(.45)';
+    inner.appendChild(s);
+  }
+  if(REDUCE)return;
+  var dragging=false,startX=0,baseRot=0,extraRot=0,timer=null;
+  box.addEventListener('pointerdown',function(e){dragging=true;startX=e.clientX;if(timer)clearTimeout(timer);box.classList.add('pause')});
+  window.addEventListener('pointermove',function(e){
+    if(!dragging)return;
+    extraRot=baseRot+(e.clientX-startX)*0.6;
+    inner.style.transform='rotateX(-10deg) rotateY('+extraRot+'deg)';
+  });
+  window.addEventListener('pointerup',function(){
+    if(!dragging)return;
+    dragging=false;baseRot=extraRot;
+    timer=setTimeout(function(){inner.style.transform='';box.classList.remove('pause')},900);
+  });
+})();
+
+/* GOLD DUST over the wash hero: tiny specks drifting up, below the UI layer */
+(function(){
+  var cv=$('#dustCanvas');
+  if(!cv||REDUCE)return;
+  var ctx=cv.getContext('2d');
+  var W=0,H=0,parts=[],running=false,t=0;
+  function size(){
+    var st=cv.parentElement;
+    W=cv.width=st.clientWidth;H=cv.height=st.clientHeight;
+    var n=Math.max(24,Math.min(60,Math.floor(W*H/16000)));
+    parts=[];
+    for(var i=0;i<n;i++)parts.push({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.3,s:.12+Math.random()*.3,ph:Math.random()*6.28,a:.10+Math.random()*.26});
+  }
+  function frame(){
+    if(!running)return;
+    t+=.016;
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      p.y-=p.s;p.x+=Math.sin(t+p.ph)*.18;
+      if(p.y<-4){p.y=H+4;p.x=Math.random()*W}
+      var tw=.65+.35*Math.sin(t*1.7+p.ph);
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,6.283);
+      ctx.fillStyle='rgba(216,186,92,'+(p.a*tw).toFixed(3)+')';
+      ctx.fill();
+    }
+    if(!cv.hasAttribute('data-running'))cv.setAttribute('data-running','1');
+    requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(function(en){
+    if(en[0].isIntersecting&&!running){running=true;requestAnimationFrame(frame)}
+    else if(!en[0].isIntersecting)running=false;
+  },{threshold:0.02}).observe(cv.parentElement);
+  size();window.addEventListener('resize',size);
+})();
+
 /* sticky bar */
 var bar=$('#stickybar'),bookSec=$('#book'),lastY=0,bookInView=false;
 new IntersectionObserver(function(en){bookInView=en[0].isIntersecting},{threshold:0.05}).observe(bookSec);
@@ -894,6 +1007,7 @@ faqQ3:'¿Qué incluye el Exterior Básico?',faqA3:'Un baño de espuma y lavado a
 faqQ4:'¿Ofrecen protección cerámica?',faqA4:'Sí. Hay un sellador cerámico profesional disponible. Pregúntale el precio a Daniel por DM.',
 locEyebrow:'Miramar, Florida · Servicio móvil',locH:'Vamos hasta ti.',
 locK1:'Base',locK2:'Área de servicio',locK3:'Reservas',locV3:'DM de Instagram',locK4:'Tipo de servicio',locV4:'Móvil, en tu casa',
+covH:'Con base en Miramar',covP:'Servimos todo el condado de Broward',covBtn:'Reservar por DM en Instagram',
 formEyebrow:'Reserva',formH:'Arma tu detallado. Mira tu estimado.',formP:'Elige tu paquete y el tamaño de tu vehículo. El estimado se actualiza mientras eliges.',
 cfgPkg:'Paquete',cfgSize:'Tamaño del vehículo',size1:'Sedán / cupé',size2:'SUV / camioneta',
 fNameL:'Nombre completo',fPhoneL:'Número de teléfono',estK:'Estimado',estNote:'Daniel confirma el precio final por DM.',cfgBtn:'Pedir mi detallado',
